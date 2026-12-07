@@ -495,6 +495,29 @@ class InfohashTests(unittest.TestCase):
         self.assertIsNone(jl.release_infohash(_rel('t', 1, link='https://h/torrent/123/name')))
 
 
+class JackettParityTests(unittest.TestCase):
+    def test_public_magnet_has_jackett_trackers(self):
+        magnet = jl.public_magnet('ab' * 20, 'Some Title')
+        trackers = urllib.parse.parse_qs(urllib.parse.urlsplit(magnet).query)['tr']
+        self.assertEqual(trackers, jl.PUBLIC_TRACKERS)
+        self.assertEqual(len(trackers), 10)
+
+    def test_several_categories_in_one_field(self):
+        # Jackett c3f9bad: "category" and "categorydesc" may hold comma separated values
+        d = jl.yaml_load('id: cats\nlinks:\n  - https://example.invalid/\ncaps:\n  categorymappings:\n'
+                         '    - {id: 1, cat: Movies, desc: "Films"}\n    - {id: 2, cat: TV, desc: "Shows"}\n')
+        idx = jl.CardigannIndexer(d, {}, tempfile.gettempdir())
+        rel = jl.Release()
+        idx.parse_field('1,2', 'category', rel, [], 'https://example.invalid/')
+        self.assertTrue({2000, 5000} <= set(rel.category))
+        rel = jl.Release()
+        idx.parse_field('Films,Shows', 'categorydesc', rel, [], 'https://example.invalid/')
+        self.assertTrue({2000, 5000} <= set(rel.category))
+        rel = jl.Release()
+        idx.parse_field('1', 'category', rel, [], 'https://example.invalid/')
+        self.assertNotIn(5000, rel.category)
+
+
 class MergerTests(unittest.TestCase):
     def setUp(self):
         self.rows = []

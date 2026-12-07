@@ -288,6 +288,7 @@ cookies are only sent to the site they belong to.
 | `no indexers enabled` | Every site is set to `false`, or the list is empty with `"all_public": false`. |
 | `Error occurred in search engine` in qBittorrent's log | qBittorrent logs every plugin message there, even when the search worked. jackettless only writes one line when indexers fail. |
 | The first search is slow | jackettless is downloading the definitions. Later searches are faster. |
+| Seeds and leechers differ from the site's page | The numbers come from the site's search results, the same ones Jackett shows. The torrent's own page sometimes shows a newer count. |
 
 For a detailed log of one site, run this in the `engines` folder:
 
@@ -324,11 +325,13 @@ The tests use only the standard library and a fake local tracker, so they run wi
 python -m unittest discover -s tests
 ```
 
-Two tools help with development:
+Three tools help with development:
 
 - `tools/coverage.py` checks which Jackett definitions jackettless supports. With `--live`, it also searches every
   public site.
 - `tools/benchmark.py` measures search speed with different `thread_count` and timeout values.
+- `tools/upstream_check.py` lists what changed in Jackett's engine and public tracker list since the version
+  jackettless follows, so it can be ported.
 
 Bug reports and pull requests are welcome. For a broken site, please include its id and the output of the `-v`
 command above.
