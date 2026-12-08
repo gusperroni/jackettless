@@ -19,6 +19,7 @@
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Settings](#settings)
+  - [Settings window (optional)](#settings-window-optional)
   - [Turning indexers on and off](#turning-indexers-on-and-off)
   - [All settings](#all-settings)
 - [Private trackers](#private-trackers)
@@ -86,6 +87,29 @@ Settings live in `jackettless.json`, next to the plugin. jackettless creates the
 Changes apply on the next search; there is no need to restart qBittorrent. Settings you leave out use their
 default value. If the file has a mistake, such as a missing comma, jackettless uses the defaults and shows a row
 like `[jackettless] (search: ubuntu) jackettless.json is invalid (...), default settings in use`.
+
+### Settings window (optional)
+
+If you prefer not to edit JSON, this repository has a settings window, `manager/jackettless_manager.py`. The
+plugin does not need it: it is a separate tool that edits the same `jackettless.json`. It needs Python 3.9 or
+later with tkinter (included with Python on Windows and macOS; on Linux install `python3-tk`). Download the
+repository, then run:
+
+```bash
+python manager/jackettless_manager.py
+```
+
+It opens the `jackettless.json` in qBittorrent's folder above (or the last file you opened). For a portable
+qBittorrent, use **File → Open…** or `--config PATH`. With it you can:
+
+- search and filter the indexer list by name, type, language and state, and turn indexers on or off;
+- see which indexers are paused after failures, and why, and **Unpause** them;
+- add a private tracker with a form built from its definition (login, cookie, options);
+- **Test…** one indexer with the settings shown in the window, before saving;
+- change every option in the **Options** tab, with limits checked.
+
+Nothing is written until you click **Save** (Ctrl+S). Saving keeps anything the plugin added to the file
+meanwhile, and the window never overwrites a file with a mistake in it.
 
 ### Turning indexers on and off
 
